@@ -17,9 +17,10 @@ jobs:
   test-bot:
     strategy:
       matrix:
-        # One macOS of each kind, so the bottles are the same everywhere and
-        # brew merges them into one "all" bottle that every Mac can pour.
-        os: [ macos-26, macos-15, macos-15-intel ]
+        # macos-15 gives an arm64_sequoia bottle, which newer macOS also
+        # pours. No Intel runner: homebrew-core has no Intel macOS bottle
+        # for node, so test-bot skips xbmg there.
+        os: [ macos-26, macos-15 ]
         include:
           - os: ubuntu-latest
             container:
