@@ -5,6 +5,11 @@ class Xbmg < Formula
   sha256 "467501affdc68ade2fa6e2d977974908ff5d4b80e50268bffef16b5424d43c29"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   depends_on "node"
 
   def install
