@@ -10,6 +10,14 @@ class Xbmg < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/jhnhnsn/homebrew-tap/releases/download/xbmg-0.1.0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e37bac249bf3af02b498d2e0370efc838d86bb7c7e35e0b7b917e33f0ce00ae2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4e7328a7cace3ac8c04fe2c0823b150cf1b8468382bc3d6aa42bc976853b2f46"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c717bae3975e36809e666fbb77b825c505e2262da96c3697bc4fab49bbc28c97"
+  end
+
   depends_on "node"
 
   def install
